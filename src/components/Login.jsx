@@ -9,6 +9,7 @@ const Login = () => {
 
     const [emailId, setEmailId] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -24,7 +25,7 @@ const Login = () => {
             dispatch(addUser(res.data.data));
             navigate("/");
         } catch (error) {
-            console.log(error);
+            setError(error?.response?.data);
         }
     };
 
@@ -87,6 +88,7 @@ const Login = () => {
                     <br />At least one number <br />At least one lowercase letter <br />At least one uppercase letter
                 </p>
 
+                {error && <p className='text-red-600'>{error}</p>}
                 <div className="card-actions justify-end">
                     <button onClick={handleLogin} className="btn btn-primary">Login</button>
                 </div>
