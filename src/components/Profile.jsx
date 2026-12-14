@@ -1,8 +1,15 @@
 import React from 'react'
+import EditProfile from './EditProfile'
+import { useSelector } from 'react-redux';
 
 const Profile = () => {
+
+  //const userData = useSelector(store => store.user);
+
   return (
-    <div>Profile</div>
+    <div className='flex justify-center py-12'>
+      <EditProfile/>
+    </div>
   )
 }
 
