@@ -24,9 +24,9 @@ const Connections = () => {
         fetchConnections();
     }, []);
 
-    if(!connections) return null;
+    //if(!connections) return null;
 
-    if(connections.length === 0) return <h1 className='m-16 p-4 rounded-box shadow-md'>No connections found</h1>;
+    if(!connections || connections.length === 0) return <h1 className='m-16 p-4 rounded-box shadow-md'>No connections found</h1>;
 
 
     return (

@@ -20,7 +20,7 @@ function App() {
                 <Route path="/profile" element={<Profile/>}/>
                 <Route path="/login" element={<Login/>} />
                 <Route path="/connections" element={<Connections/>} />
-                <Route path="/connections" element={<ConnectionRequests/>} />
+                <Route path="/requests" element={<ConnectionRequests/>} />
               </Route>
           </Routes>
         </BrowserRouter>
