@@ -7,11 +7,15 @@ import { BASE_URL } from '../utils/constants';
 
 const Login = () => {
 
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
     const [emailId, setEmailId] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
+    const [isLoginPage, setIsLoginPage] = useState(true);
 
     const handleLogin = async () => {
         try {
@@ -21,9 +25,25 @@ const Login = () => {
             }, {
                 withCredentials: true
             });
-            console.log(res.data.data);
             dispatch(addUser(res.data.data));
             navigate("/");
+        } catch (error) {
+            setError(error?.response?.data);
+        }
+    };
+
+    const handleSignUp = async () => {
+        try {
+            const res = await axios.post(BASE_URL + "/signup", {
+                firstName,
+                lastName,
+                emailId,
+                password
+            }, {
+                withCredentials: true
+            });
+            dispatch(addUser(res.data.data));
+            navigate("/profile");
         } catch (error) {
             setError(error?.response?.data);
         }
@@ -37,8 +57,47 @@ const Login = () => {
                 alt="Album" />
             </figure>
             <div className="card-body flex-2 justify-center gap-5">
-                <h1 className="card-title font-bold text-2xl">Login</h1>
-                <p className='grow-0'>Ready to enter the world of Developers!</p>
+                <h1 className="card-title font-bold text-2xl">{isLoginPage ? "Login" : "Sign Up"}</h1>
+                <p className='grow-0'>{isLoginPage ? "Ready to enter the world of Developers!" : "Join in the DevTinder community now." }</p>
+
+                {!isLoginPage && (
+                <>
+                <label className="input validator">
+                    <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <g
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                        strokeWidth="2.5"
+                        fill="none"
+                        stroke="currentColor"
+                        >
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        </g>
+                    </svg>
+                    <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="First Name" required />
+                </label>
+                <div className="validator-hint hidden">Enter a valid first name</div>
+
+                <label className="input validator">
+                    <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <g
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                        strokeWidth="2.5"
+                        fill="none"
+                        stroke="currentColor"
+                        >
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        </g>
+                    </svg>
+                    <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Last Name" required />
+                </label>
+                <div className="validator-hint hidden">Enter a valid last name</div>
+                </>
+                )}
+
 
                 <label className="input validator">
                     <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -90,8 +149,11 @@ const Login = () => {
 
                 {error && <p className='text-red-600'>{error}</p>}
                 <div className="card-actions justify-end">
-                    <button onClick={handleLogin} className="btn btn-primary">Login</button>
+                    <button onClick={isLoginPage ? handleLogin : handleSignUp } className="btn btn-primary">{isLoginPage ? "Login" : "Sign Up"}</button>
                 </div>
+            </div>
+            <div>
+                <p className='px-6 pb-6 cursor-pointer hover:underline' onClick={() => setIsLoginPage(!isLoginPage)}>{isLoginPage ? "Don't have an account? Sign up" : "Already have an account? Log in"}</p>
             </div>
         </div>
     )

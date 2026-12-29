@@ -9,7 +9,7 @@ const Feed = () => {
 
     const dispatch = useDispatch();
     const feedData = useSelector(store => store.feed);
-    
+
     const getFeed = async () => {
         const feedData = await axios.get(BASE_URL + "/user/feed", {
             withCredentials: true
@@ -21,12 +21,12 @@ const Feed = () => {
         getFeed();
     }, []);
 
+    if(!feedData || feedData.length === 0) return <h1 className='m-16 p-4 rounded-box shadow-md'>You are all set. Swiped through all available users.</h1>;
     return (
         <div className='my-16 flex flex-col items-center gap-6'>
-            {feedData && 
-                feedData.map((user) => 
-                    <UserCard user={user}/>
-            )}
+            {feedData &&                
+                <UserCard user={feedData[0]}/>
+            }
         </div>
     )
 }
